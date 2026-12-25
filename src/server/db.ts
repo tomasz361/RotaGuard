@@ -21,7 +21,9 @@ function postgres(url: string): Db {
     getTypeParser: (oid: number, format?: any) =>
       oid === DATE ? (v: string) => v : oid === INT8 || oid === NUMERIC ? (v: string) => Number(v) : pg.types.getTypeParser(oid, format),
   };
-  const pool = new pg.Pool({ connectionString: url, max: 10, types: types as any });
+  // pg already treats "require" as "verify-full" but logs a warning each time. Naming it keeps the strict check and the logs clean.
+  const connectionString = url.replace(/([?&]sslmode=)(?:prefer|require|verify-ca)(?=&|$)/, "$1verify-full");
+  const pool = new pg.Pool({ connectionString, max: 10, types: types as any });
   pool.on("error", (e) => console.error("Idle database connection failed", e.message));
   return {
     kind: "postgres",
