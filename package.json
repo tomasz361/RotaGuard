@@ -1,0 +1,48 @@
+{
+  "name": "rotaguard",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "engines": {
+    "node": ">=22"
+  },
+  "scripts": {
+    "dev": "next dev -H 127.0.0.1",
+    "build": "next build",
+    "start": "next start",
+    "typecheck": "tsc --noEmit",
+    "db:migrate": "tsx scripts/migrate.ts",
+    "db:seed": "tsx scripts/seed.ts",
+    "db:reset": "tsx scripts/reset.ts",
+    "demo": "npm run db:reset && npm run build && next start -H 127.0.0.1",
+    "test": "vitest run",
+    "test:e2e": "tsx tests/e2e/run.ts"
+  },
+  "dependencies": {
+    "@anthropic-ai/sdk": "^1.25.0",
+    "@aws-sdk/client-s3": "^3.1197.0",
+    "@aws-sdk/s3-request-presigner": "^3.1197.0",
+    "@electric-sql/pglite": "^0.6.4",
+    "fflate": "^0.8.4",
+    "next": "^16.5.3",
+    "pdfkit": "^0.21.0",
+    "pg": "^8.23.1",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1",
+    "resend": "^6.51.2",
+    "server-only": "^0.0.1",
+    "stripe": "^23.4.0",
+    "zod": "^4.6.7"
+  },
+  "devDependencies": {
+    "@types/node": "^26.6.12",
+    "@types/pdfkit": "^0.17.7",
+    "@types/pg": "^8.23.1",
+    "@types/react": "^19.3.4",
+    "@types/react-dom": "^19.3.0",
+    "playwright-core": "^1.66.1",
+    "tsx": "^4.23.16",
+    "typescript": "5.9",
+    "vitest": "^5.1.2"
+  }
+}
